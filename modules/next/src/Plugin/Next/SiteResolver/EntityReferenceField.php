@@ -10,6 +10,7 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Form\SubformStateInterface;
 use Drupal\Core\Messenger\MessengerInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
+use Drupal\next\Attribute\SiteResolver;
 use Drupal\next\Plugin\ConfigurableSiteResolverBase;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
@@ -23,6 +24,11 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  *    from which to resolve the Next.js site."
  * )
  */
+#[SiteResolver(
+  id: 'entity_reference_field',
+  label: 'Entity reference field',
+  description: 'This plugin allows you to select an entity reference field from which to resolve the Next.js site.',
+)]
 class EntityReferenceField extends ConfigurableSiteResolverBase implements ContainerFactoryPluginInterface {
 
   /**

@@ -6,6 +6,7 @@ use Drupal\Core\Cache\CacheBackendInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Plugin\DefaultPluginManager;
 use Drupal\next\Annotation\Revalidator;
+use Drupal\next\Attribute\Revalidator as RevalidatorAttribute;
 
 /**
  * Plugin manager for revalidator.
@@ -29,6 +30,7 @@ class RevalidatorManager extends DefaultPluginManager implements RevalidatorMana
       $namespaces,
       $module_handler,
       RevalidatorInterface::class,
+      RevalidatorAttribute::class,
       Revalidator::class
     );
     $this->alterInfo('next_revalidator_info');

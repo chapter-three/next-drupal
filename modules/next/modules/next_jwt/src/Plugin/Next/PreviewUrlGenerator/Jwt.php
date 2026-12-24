@@ -11,6 +11,7 @@ use Drupal\Core\KeyValueStore\KeyValueExpirableFactoryInterface;
 use Drupal\Core\Session\AccountProxyInterface;
 use Drupal\Core\Url;
 use Drupal\jwt\Authentication\Provider\JwtAuth;
+use Drupal\next\Attribute\PreviewUrlGenerator;
 use Drupal\next\Entity\NextSiteInterface;
 use Drupal\next\Exception\InvalidPreviewUrlRequest;
 use Drupal\next\Plugin\ConfigurablePreviewUrlGeneratorBase;
@@ -28,6 +29,11 @@ use Symfony\Component\HttpFoundation\Request;
  *   can use this for user-based access control."
  * )
  */
+#[PreviewUrlGenerator(
+  id: 'jwt',
+  label: 'JSON Web Tokens',
+  description: 'This plugin generates preview URL using JSON Web Tokens. You can use this for user-based access control.',
+)]
 class Jwt extends ConfigurablePreviewUrlGeneratorBase {
 
   /**

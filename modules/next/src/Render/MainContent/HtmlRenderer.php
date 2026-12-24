@@ -44,13 +44,6 @@ class HtmlRenderer extends CoreHtmlRenderer {
   protected $sitePreviewerManager;
 
   /**
-   * The theme manager.
-   *
-   * @var \Drupal\Core\Theme\ThemeManagerInterface
-   */
-  protected $themeManager;
-
-  /**
    * Constructs a new HtmlRenderer.
    *
    * @param \Drupal\Core\Controller\TitleResolverInterface $title_resolver
@@ -81,7 +74,6 @@ class HtmlRenderer extends CoreHtmlRenderer {
     $this->configFactory = $config_factory;
     $this->nextEntityTypeManager = $next_entity_type_manager;
     $this->sitePreviewerManager = $site_previewer_manager;
-    $this->themeManager = $theme_manager;
   }
 
   /**

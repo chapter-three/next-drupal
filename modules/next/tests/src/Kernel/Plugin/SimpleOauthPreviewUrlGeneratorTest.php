@@ -2,6 +2,9 @@
 
 namespace Drupal\Tests\next\Kernel\Plugin;
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Drupal\Component\Serialization\Json;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\next\Entity\NextEntityTypeConfig;
@@ -19,6 +22,8 @@ use Symfony\Component\HttpFoundation\Request;
  *
  * @group next
  */
+#[Group('next')]
+#[RunTestsInSeparateProcesses]
 class SimpleOauthPreviewUrlGeneratorTest extends KernelTestBase {
 
   use NodeCreationTrait, UserCreationTrait;
@@ -114,6 +119,7 @@ class SimpleOauthPreviewUrlGeneratorTest extends KernelTestBase {
    * @covers ::validate
    * @dataProvider providerValidateForInvalidBody
    */
+  #[DataProvider('providerValidateForInvalidBody')]
   public function testValidateForInvalidBody($body, $message, $is_valid = FALSE) {
     $request = Request::create('/', 'POST', [], [], [], [], Json::encode($body));
     $preview_url_generator = $this->nextSettingsManager->getPreviewUrlGenerator();

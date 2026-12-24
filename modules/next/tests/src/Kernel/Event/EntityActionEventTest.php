@@ -2,6 +2,8 @@
 
 namespace Drupal\Tests\next\Kernel\Event;
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\language\Entity\ConfigurableLanguage;
 use Drupal\node\Entity\NodeType;
@@ -14,6 +16,8 @@ use Symfony\Component\HttpFoundation\Response;
  *
  * @group next
  */
+#[Group('next')]
+#[RunTestsInSeparateProcesses]
 class EntityActionEventTest extends KernelTestBase {
 
   use NodeCreationTrait;

@@ -6,6 +6,7 @@ use Drupal\Core\Cache\CacheBackendInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Plugin\DefaultPluginManager;
 use Drupal\next\Annotation\SiteResolver;
+use Drupal\next\Attribute\SiteResolver as SiteResolverAttribute;
 
 /**
  * Plugin manager for site resolvers.
@@ -29,6 +30,7 @@ class SiteResolverManager extends DefaultPluginManager implements SiteResolverMa
       $namespaces,
       $module_handler,
       SiteResolverInterface::class,
+      SiteResolverAttribute::class,
       SiteResolver::class
     );
     $this->alterInfo('next_site_resolver_info');

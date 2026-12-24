@@ -5,93 +5,54 @@
  * Implements hooks for the next module.
  */
 
-use Drupal\content_moderation\EntityOperations;
+use Drupal\Core\Hook\Attribute\LegacyHook;
+use Drupal\next\Hook\NextHooks;
 use Drupal\Core\Entity\EntityInterface;
-use Drupal\next\Event\EntityActionEvent;
-use Drupal\next\Event\EntityActionEventInterface;
-use Drupal\next\Event\EntityEvents;
 
 /**
  * Implements hook_decoupled_router_info_alter().
  */
+#[LegacyHook]
 function next_decoupled_router_info_alter(array &$output, array $context) {
-  if (!isset($output['entity']['canonical'])) {
-    return;
-  }
-
-  // If this entity has a canonical url, add the relative url to the output.
-  // This saves an extra trip to JSON:API to fetch the path alias.
-  /** @var \Drupal\Core\Entity\EntityInterface $entity */
-  $entity = $context['entity'];
-  $path = $entity->toUrl()->toString(TRUE);
-  if ($path) {
-    $output['entity']['path'] = $path->getGeneratedUrl();
-  }
+  \Drupal::service(NextHooks::class)->decoupledRouterInfoAlter($output, $context);
 }
 
 /**
  * Implements hook_next_site_preview_alter().
  */
+#[LegacyHook]
 function next_next_site_preview_alter(array &$preview, array $context) {
-  if (!Drupal::moduleHandler()->moduleExists('content_moderation')) {
-    return;
-  }
-
-  /** @var \Drupal\next\Plugin\SitePreviewerInterface $plugin */
-  $plugin = $context['plugin'];
-
-  if ($plugin->getId() !== 'iframe') {
-    return;
-  }
-
-  /** @var \Drupal\Core\Entity\EntityInterface $entity */
-  $entity = $context['entity'];
-  /** @var \Drupal\Core\Entity\EntityDisplayRepositoryInterface $display_repository */
-  $display_repository = Drupal::service('entity_display.repository');
-  $display = $display_repository->getViewDisplay($entity->getEntityTypeId(), $entity->bundle());
-
-  // Add the content moderation control form to the preview.
-  $build = [];
-
-  \Drupal::service('class_resolver')
-    ->getInstanceFromDefinition(EntityOperations::class)
-    ->entityView($build, $entity, $display, $display->getMode());
-
-  if (isset($build['content_moderation_control'])) {
-    // Pull the moderation form to the top.
-    $build['content_moderation_control']['#weight'] = -100;
-    $preview['content_moderation_control'] = $build['content_moderation_control'];
-  }
+  \Drupal::service(NextHooks::class)->nextSitePreviewAlter($preview, $context);
 }
 
 /**
  * Implements hook_entity_insert().
  */
+#[LegacyHook]
 function next_entity_insert(EntityInterface $entity) {
-  $event = EntityActionEvent::createFromEntity($entity, EntityActionEventInterface::INSERT_ACTION);
-  \Drupal::service('next.entity_action_event_dispatcher')->addEvent($event);
+  \Drupal::service(NextHooks::class)->entityInsert($entity);
 }
 
 /**
  * Implements hook_entity_update().
  */
+#[LegacyHook]
 function next_entity_update(EntityInterface $entity) {
-  $event = EntityActionEvent::createFromEntity($entity, EntityActionEventInterface::UPDATE_ACTION);
-  \Drupal::service('next.entity_action_event_dispatcher')->addEvent($event);
+  \Drupal::service(NextHooks::class)->entityUpdate($entity);
 }
 
 /**
  * Implements hook_entity_predelete().
  */
+#[LegacyHook]
 function next_entity_predelete(EntityInterface $entity) {
-  $event = EntityActionEvent::createFromEntity($entity, EntityActionEventInterface::DELETE_ACTION);
-  \Drupal::service('next.entity_action_event_dispatcher')->addEvent($event);
+  \Drupal::service(NextHooks::class)->entityPredelete($entity);
 }
 
 /**
  * Implements hook_entity_translation_delete().
  */
+#[LegacyHook]
 function next_entity_translation_delete(EntityInterface $translation) {
-  $event = EntityActionEvent::createFromEntity($translation, EntityActionEventInterface::DELETE_ACTION);
-  \Drupal::service('next.entity_action_event_dispatcher')->addEvent($event);
+  \Drupal::service(NextHooks::class)->entityTranslationDelete($translation);
 }

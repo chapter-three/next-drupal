@@ -6,6 +6,7 @@ use Drupal\Core\Cache\CacheBackendInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Plugin\DefaultPluginManager;
 use Drupal\next\Annotation\PreviewUrlGenerator;
+use Drupal\next\Attribute\PreviewUrlGenerator as PreviewUrlGeneratorAttribute;
 
 /**
  * Plugin manager for preview_url_generator plugins.
@@ -29,6 +30,7 @@ class PreviewUrlGeneratorManager extends DefaultPluginManager implements Preview
       $namespaces,
       $module_handler,
       PreviewUrlGeneratorInterface::class,
+      PreviewUrlGeneratorAttribute::class,
       PreviewUrlGenerator::class
     );
     $this->alterInfo('next_preview_url_generator_info');

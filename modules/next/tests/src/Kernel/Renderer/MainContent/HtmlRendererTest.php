@@ -2,6 +2,8 @@
 
 namespace Drupal\Tests\next\Kernel\Renderer\MainContent;
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\next\Entity\NextEntityTypeConfig;
 use Drupal\next\Entity\NextSite;
@@ -17,6 +19,8 @@ use Symfony\Component\HttpFoundation\Request;
  *
  * @group next
  */
+#[Group('next')]
+#[RunTestsInSeparateProcesses]
 class HtmlRendererTest extends KernelTestBase {
 
   use NodeCreationTrait, UserCreationTrait;

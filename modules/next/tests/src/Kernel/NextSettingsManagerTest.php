@@ -2,6 +2,8 @@
 
 namespace Drupal\Tests\next\Kernel\Plugin;
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\next\Plugin\Next\PreviewUrlGenerator\SimpleOauth;
 use Drupal\next\Plugin\Next\SitePreviewer\Iframe;
@@ -13,6 +15,8 @@ use Drupal\next\Plugin\Next\SitePreviewer\Iframe;
  *
  * @group next
  */
+#[Group('next')]
+#[RunTestsInSeparateProcesses]
 class NextSettingsManagerTest extends KernelTestBase {
 
   /**

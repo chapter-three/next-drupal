@@ -6,6 +6,7 @@ use Drupal\Core\Cache\CacheBackendInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Plugin\DefaultPluginManager;
 use Drupal\next\Annotation\SitePreviewer;
+use Drupal\next\Attribute\SitePreviewer as SitePreviewerAttribute;
 
 /**
  * Plugin manager for site previewers.
@@ -29,6 +30,7 @@ class SitePreviewerManager extends DefaultPluginManager implements SitePreviewer
       $namespaces,
       $module_handler,
       SitePreviewerInterface::class,
+      SitePreviewerAttribute::class,
       SitePreviewer::class
     );
     $this->alterInfo('next_site_previewer_info');

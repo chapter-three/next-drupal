@@ -10,3 +10,7 @@ services:
   logger.channel.next_extras:
     parent: logger.channel_base
     arguments: ['next_extras']
+
+  Drupal\next_extras\Hook\NextExtrasHooks:
+    class: Drupal\next_extras\Hook\NextExtrasHooks
+    arguments: ['@module_handler']

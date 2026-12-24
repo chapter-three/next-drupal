@@ -126,7 +126,7 @@ class NextSettingsManager implements NextSettingsManagerInterface {
    * {@inheritdoc}
    */
   public function isDebug(): bool {
-    return (boolean) $this->get('debug');
+    return (bool) $this->get('debug');
   }
 
 }

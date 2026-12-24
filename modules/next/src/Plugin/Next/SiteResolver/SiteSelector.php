@@ -7,6 +7,7 @@ use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Messenger\MessengerInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
+use Drupal\next\Attribute\SiteResolver;
 use Drupal\next\Plugin\ConfigurableSiteResolverBase;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
@@ -20,6 +21,11 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  *    Next.js sites for the entity type."
  * )
  */
+#[SiteResolver(
+  id: 'site_selector',
+  label: 'Site selector',
+  description: 'The site selector plugin allows you to manually select the Next.js sites for the entity type.',
+)]
 class SiteSelector extends ConfigurableSiteResolverBase implements ContainerFactoryPluginInterface {
 
   /**

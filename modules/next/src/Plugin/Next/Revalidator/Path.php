@@ -3,6 +3,7 @@
 namespace Drupal\next\Plugin\Next\Revalidator;
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\next\Attribute\Revalidator;
 use Drupal\next\Event\EntityActionEvent;
 use Drupal\next\Plugin\ConfigurableRevalidatorBase;
 use Drupal\next\Plugin\RevalidatorInterface;
@@ -17,6 +18,11 @@ use Symfony\Component\HttpFoundation\Response;
  *  description = "Path-based on-demand revalidation."
  * )
  */
+#[Revalidator(
+  id: 'path',
+  label: 'Path',
+  description: 'Path-based on-demand revalidation.',
+)]
 class Path extends ConfigurableRevalidatorBase implements RevalidatorInterface {
 
   /**

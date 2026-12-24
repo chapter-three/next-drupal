@@ -30,6 +30,7 @@ class ContentTranslationsFieldItemList extends FieldItemList {
         'label' => $translation->label(),
         'path' => $translation->toUrl()->toString(),
         'langcode' => $langcode,
+        'status' => $translation->isPublished(),
       ]);
     }
   }

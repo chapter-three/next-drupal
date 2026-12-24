@@ -33,6 +33,9 @@ class ContentTranslationsItem extends FieldItemBase {
     $properties['langcode'] = DataDefinition::create('string')
       ->setLabel(t('Language Code'));
 
+    $properties['status'] = DataDefinition::create('boolean')
+      ->setLabel(t('Status'));
+
     return $properties;
   }
 

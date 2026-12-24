@@ -135,7 +135,7 @@ class NextSettingsForm extends ConfigFormBase {
     ];
 
     if (($site_previewer_id = $form_state->getValue('site_previewer')) || ($site_previewer_id = $config->get('site_previewer'))) {
-      $site_previewer = $this->sitePreviewerManager->createInstance($site_previewer_id, $config->get('site_previewer_configuration'));
+      $site_previewer = $this->sitePreviewerManager->createInstance($site_previewer_id, $config->get('site_previewer_configuration') ?: []);
       if ($site_previewer instanceof ConfigurableSitePreviewerInterface) {
         $form['site_previewer_configuration'] = [
           '#tree' => TRUE,
@@ -172,7 +172,7 @@ class NextSettingsForm extends ConfigFormBase {
    * Handles switching the site_previewer selector.
    */
   public function ajaxReplaceSitePreviewerSettingsForm($form, FormStateInterface $form_state) {
-    return $form['site_previewer_settings_container'];
+    return $form['site_previewer_container']['settings_container'];
   }
 
   /**
@@ -197,8 +197,8 @@ class NextSettingsForm extends ConfigFormBase {
 
     if ($site_previewer_id = $form_state->getValue('site_previewer')) {
       $site_previewer = $this->sitePreviewerManager->createInstance($site_previewer_id);
-      if ($site_previewer instanceof ConfigurableSitePreviewerInterface) {
-        $subform_state = SubformState::createForSubform($form['site_previewer_configuration'], $form, $form_state);
+      if ($site_previewer instanceof ConfigurableSitePreviewerInterface && isset($form['site_previewer_container']['settings_container'])) {
+        $subform_state = SubformState::createForSubform($form['site_previewer_container']['settings_container'], $form, $form_state);
         $site_previewer->validateConfigurationForm($form, $subform_state);
       }
     }

@@ -197,8 +197,8 @@ class NextSettingsForm extends ConfigFormBase {
 
     if ($site_previewer_id = $form_state->getValue('site_previewer')) {
       $site_previewer = $this->sitePreviewerManager->createInstance($site_previewer_id);
-      if ($site_previewer instanceof ConfigurableSitePreviewerInterface && isset($form['site_previewer_container']['settings_container'])) {
-        $subform_state = SubformState::createForSubform($form['site_previewer_container']['settings_container'], $form, $form_state);
+      if ($site_previewer instanceof ConfigurableSitePreviewerInterface && isset($form['site_previewer_configuration'])) {
+        $subform_state = SubformState::createForSubform($form['site_previewer_configuration'], $form, $form_state);
         $site_previewer->validateConfigurationForm($form, $subform_state);
       }
     }
@@ -220,7 +220,7 @@ class NextSettingsForm extends ConfigFormBase {
 
     if ($site_previewer_id = $form_state->getValue('site_previewer')) {
       $site_previewer = $this->sitePreviewerManager->createInstance($site_previewer_id);
-      if ($site_previewer instanceof ConfigurableSitePreviewerInterface) {
+      if ($site_previewer instanceof ConfigurableSitePreviewerInterface && isset($form['site_previewer_configuration'])) {
         $subform_state = SubformState::createForSubform($form['site_previewer_configuration'], $form, $form_state);
         $site_previewer->submitConfigurationForm($form, $subform_state);
       }

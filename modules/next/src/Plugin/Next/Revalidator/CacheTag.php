@@ -5,6 +5,7 @@ namespace Drupal\next\Plugin\Next\Revalidator;
 use Drupal\Core\Entity\FieldableEntityInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Utility\Error;
+use Drupal\next\Attribute\Revalidator;
 use Drupal\next\Event\EntityActionEvent;
 use Drupal\next\Plugin\ConfigurableRevalidatorBase;
 use Drupal\next\Plugin\RevalidatorInterface;
@@ -19,6 +20,11 @@ use Symfony\Component\HttpFoundation\Response;
  *  description = "Cache tag based on-demand revalidation."
  * )
  */
+#[Revalidator(
+  id: 'cache_tag',
+  label: 'Cache Tag',
+  description: 'Cache tag based on-demand revalidation.',
+)]
 class CacheTag extends ConfigurableRevalidatorBase implements RevalidatorInterface {
 
   /**

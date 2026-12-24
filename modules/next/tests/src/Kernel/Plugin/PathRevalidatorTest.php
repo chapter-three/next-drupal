@@ -2,6 +2,8 @@
 
 namespace Drupal\Tests\next\Kernel\Plugin;
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\next\Entity\NextEntityTypeConfig;
 use Drupal\next\Entity\NextSite;
@@ -20,6 +22,8 @@ use Symfony\Component\HttpFoundation\Response;
  *
  * @group next
  */
+#[Group('next')]
+#[RunTestsInSeparateProcesses]
 class PathRevalidatorTest extends KernelTestBase {
 
   use NodeCreationTrait;
@@ -86,13 +90,13 @@ class PathRevalidatorTest extends KernelTestBase {
     $client->request('GET', $this->any())->shouldNotBeCalled();
     $page = $this->createNode();
     $page->save();
-    $this->container->get('kernel')->terminate(Request::create('/'), new Response());
+    $this->terminateRequest();
 
     $client->request('GET', 'http://blog.com/api/revalidate?path=/node/2')->shouldBeCalled()->willReturn(new GuzzleResponse());
     $blog_site->setRevalidateUrl('http://blog.com/api/revalidate')->save();
     $page = $this->createNode();
     $page->save();
-    $this->container->get('kernel')->terminate(Request::create('/'), new Response());
+    $this->terminateRequest();
 
     $marketing = NextSite::create([
       'id' => 'marketing',
@@ -111,7 +115,7 @@ class PathRevalidatorTest extends KernelTestBase {
     $client->request('GET', 'http://blog.com/api/revalidate?path=/node/3')->shouldBeCalled()->willReturn(new GuzzleResponse());
     $page = $this->createNode();
     $page->save();
-    $this->container->get('kernel')->terminate(Request::create('/'), new Response());
+    $this->terminateRequest();
 
     $entity_type_config->setRevalidatorConfiguration('path', [
       'additional_paths' => "/\n/blog",
@@ -125,7 +129,23 @@ class PathRevalidatorTest extends KernelTestBase {
     $client->request('GET', 'http://blog.com/api/revalidate?path=/blog')->shouldBeCalled()->willReturn(new GuzzleResponse());
     $page = $this->createNode();
     $page->save();
-    $this->container->get('kernel')->terminate(Request::create('/'), new Response());
+    $this->terminateRequest();
+  }
+
+  /**
+   * Terminates the kernel with a request on the request stack.
+   *
+   * Drupal 12 releases a request from the stack when the kernel terminates, so
+   * push one for each simulated request and remove it if it is still there.
+   */
+  protected function terminateRequest(): void {
+    $request_stack = $this->container->get('request_stack');
+    $request = Request::create('/');
+    $request_stack->push($request);
+    $this->container->get('kernel')->terminate($request, new Response());
+    if ($request_stack->getCurrentRequest() === $request) {
+      $request_stack->pop();
+    }
   }
 
 }

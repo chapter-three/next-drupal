@@ -72,3 +72,7 @@ services:
     arguments: ['@event_dispatcher']
     tags:
       - { name: needs_destruction }
+
+  Drupal\next\Hook\NextHooks:
+    class: Drupal\next\Hook\NextHooks
+    arguments: ['@module_handler', '@entity_display.repository', '@class_resolver', '@next.entity_action_event_dispatcher']

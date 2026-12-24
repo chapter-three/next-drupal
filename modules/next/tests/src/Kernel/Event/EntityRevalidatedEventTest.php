@@ -2,6 +2,8 @@
 
 namespace Drupal\Tests\next\Kernel\Event;
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Drupal\dblog\Controller\DbLogController;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\language\Entity\ConfigurableLanguage;
@@ -16,6 +18,8 @@ use Symfony\Component\HttpFoundation\Response;
  *
  * @group next
  */
+#[Group('next')]
+#[RunTestsInSeparateProcesses]
 class EntityRevalidatedEventTest extends KernelTestBase {
 
   use NodeCreationTrait;

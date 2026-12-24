@@ -2,6 +2,8 @@
 
 namespace Drupal\Tests\next_jsonapi\Kernel\Controller;
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Drupal\Core\DependencyInjection\ContainerBuilder;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\node\Entity\NodeType;
@@ -16,6 +18,8 @@ use Symfony\Component\HttpFoundation\Request;
  *
  * @group next
  */
+#[Group('next')]
+#[RunTestsInSeparateProcesses]
 class EntityResourceTest extends KernelTestBase {
 
   use NodeCreationTrait, UserCreationTrait;
@@ -63,7 +67,7 @@ class EntityResourceTest extends KernelTestBase {
   /**
    * {@inheritdoc}
    */
-  public function register(ContainerBuilder $container) {
+  public function register(ContainerBuilder $container): void {
     parent::register($container);
     $container->setParameter('next_jsonapi.size_max', 60);
     if ($container->hasDefinition('jsonapi.entity_resource')) {

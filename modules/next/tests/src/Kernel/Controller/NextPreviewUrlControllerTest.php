@@ -2,6 +2,8 @@
 
 namespace Drupal\Tests\next\Kernel\Renderer\MainContent;
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Drupal\Component\Serialization\Json;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\next\Controller\NextPreviewUrlController;
@@ -18,6 +20,8 @@ use Symfony\Component\HttpFoundation\Request;
  *
  * @group next
  */
+#[Group('next')]
+#[RunTestsInSeparateProcesses]
 class NextPreviewUrlControllerTest extends KernelTestBase {
 
   use NodeCreationTrait, UserCreationTrait;

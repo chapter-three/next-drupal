@@ -10,6 +10,7 @@ use Drupal\Core\Entity\RevisionableInterface;
 use Drupal\Core\Form\FormBuilderInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
+use Drupal\next\Attribute\SitePreviewer;
 use Drupal\next\Form\IframeSitePreviewerSwitcherForm;
 use Drupal\next\Plugin\ConfigurableSitePreviewerBase;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -24,6 +25,11 @@ use Symfony\Component\HttpFoundation\Request;
  *  description = "Displays the site preview in an iframe."
  * )
  */
+#[SitePreviewer(
+  id: 'iframe',
+  label: 'Iframe',
+  description: 'Displays the site preview in an iframe.',
+)]
 class Iframe extends ConfigurableSitePreviewerBase implements ContainerFactoryPluginInterface {
 
   /**

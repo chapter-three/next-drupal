@@ -2,6 +2,8 @@
 
 namespace Drupal\Tests\next\Kernel\Plugin;
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\next\Entity\NextEntityTypeConfig;
 use Drupal\next\Entity\NextSite;
@@ -15,6 +17,8 @@ use Drupal\Tests\node\Traits\NodeCreationTrait;
  *
  * @group next
  */
+#[Group('next')]
+#[RunTestsInSeparateProcesses]
 class NextEntityTypeConfigTest extends KernelTestBase {
 
   use NodeCreationTrait;

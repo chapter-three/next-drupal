@@ -11,6 +11,7 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Messenger\MessengerInterface;
 use Drupal\Core\Session\AccountProxyInterface;
 use Drupal\Core\Url;
+use Drupal\next\Attribute\PreviewUrlGenerator;
 use Drupal\next\Entity\NextSiteInterface;
 use Drupal\next\Exception\InvalidPreviewUrlRequest;
 use Drupal\next\Plugin\ConfigurablePreviewUrlGeneratorBase;
@@ -28,6 +29,11 @@ use Symfony\Component\HttpFoundation\Request;
  *   Access control is handle using OAuth scopes."
  * )
  */
+#[PreviewUrlGenerator(
+  id: 'simple_oauth',
+  label: 'Simple OAuth',
+  description: 'This plugin generates token for role-based access control. Access control is handle using OAuth scopes.',
+)]
 class SimpleOauth extends ConfigurablePreviewUrlGeneratorBase {
 
   /**

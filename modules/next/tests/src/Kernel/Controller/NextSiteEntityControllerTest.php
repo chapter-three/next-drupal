@@ -2,6 +2,8 @@
 
 namespace Drupal\Tests\next\Kernel\Renderer\MainContent;
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\next\Controller\NextSiteEntityController;
 use Drupal\next\Entity\NextSite;
@@ -13,6 +15,8 @@ use Drupal\next\Entity\NextSite;
  *
  * @group next
  */
+#[Group('next')]
+#[RunTestsInSeparateProcesses]
 class NextSiteEntityControllerTest extends KernelTestBase {
 
   /**

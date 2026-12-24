@@ -126,7 +126,9 @@ class SimpleOauth extends ConfigurablePreviewUrlGeneratorBase {
    */
   public function generate(NextSiteInterface $next_site, EntityInterface $entity, ?string $resource_version = NULL): ?Url {
     $query = [];
-    $query['path'] = $path = $entity->toUrl()->toString();
+    // Include the path of the site base URL, such as a Next.js basePath.
+    $prefix = rtrim(parse_url($next_site->getBaseUrl() ?? '', PHP_URL_PATH) ?? '', '/');
+    $query['path'] = $path = $prefix . $entity->toUrl()->toString();
 
     // Create a secret based on the timestamp, path, scope and resource version.
     $query['timestamp'] = $timestamp = $this->time->getRequestTime();

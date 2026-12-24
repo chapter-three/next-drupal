@@ -76,6 +76,20 @@ next.revalidator.configuration.path:
       type: string
       label: 'Additional paths'
 
+next.revalidator.configuration.cache_tag:
+  type: mapping
+  mapping:
+    entity_tag:
+      type: boolean
+      label: 'Revalidate entity cache tag'
+    entity_list_tag:
+      type: boolean
+      label: 'Revalidate entity list cache tag'
+    additional_tags:
+      type: string
+      label: 'Additional cache tags'
+      nullable: true
+
 next.settings:
   type: config_object
   label: 'Next settings'
